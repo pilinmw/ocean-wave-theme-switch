@@ -1,4 +1,4 @@
-/* Required rules for atomic View Transition liquid wave theme switching */
+/* Required rules for atomic View Transition liquid wave theme switching + surface wrinkle physics */
 html.is-theme-waving {
   view-transition-name: root;
 }
@@ -17,6 +17,8 @@ html.is-theme-waving *::after {
 
 ::view-transition-old(root) {
   z-index: 1;
+  filter: url(#ocean-wave-wrinkle);
+  will-change: filter, transform;
 }
 
 ::view-transition-new(root) {

@@ -2,12 +2,37 @@
  * Ocean Wave Theme Switch
  * Inspired by Faais K (@faais-k) — https://portfolio.faais-k.workers.dev/
  * Clean-room, zero-dependency View Transitions implementation by Sean Yang (@pilinmw).
- * Physics: C1 constant-cruise velocity profile (w = 0.16, 1.19x mid-screen sweep) + 3-harmonic wave front.
+ * Physics: C1 constant-cruise velocity profile (w = 0.16, 1.19x mid-screen sweep),
+ * 3-harmonic wave front, plus live SVG surface wrinkle displacement on the unflipped layer.
  */
 (function (global) {
   "use strict";
 
   let activeTransition = null;
+  let activeRaf = 0;
+
+  function ensureWrinkleNodes() {
+    if (typeof document === "undefined") return {};
+    let svg = document.getElementById("ocean-wave-svg-defs");
+    if (!svg) {
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("id", "ocean-wave-svg-defs");
+      svg.setAttribute("aria-hidden", "true");
+      svg.style.cssText = "position:fixed;width:0;height:0;pointer-events:none;overflow:hidden;";
+      svg.innerHTML =
+        '<defs>' +
+        '<filter id="ocean-wave-wrinkle" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">' +
+        '<feTurbulence id="ocean-wave-turb" type="fractalNoise" baseFrequency="0.011 0.024" numOctaves="2" seed="7" result="noise"/>' +
+        '<feDisplacementMap id="ocean-wave-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>' +
+        '</filter>' +
+        '</defs>';
+      document.body.appendChild(svg);
+    }
+    return {
+      turb: document.getElementById("ocean-wave-turb"),
+      disp: document.getElementById("ocean-wave-disp")
+    };
+  }
 
   /**
    * C1 continuous constant-cruise velocity curve.
@@ -93,7 +118,15 @@
     return { ox, oy, vw, vh };
   }
 
-  function toggleThemeWithWave({ applyTheme, triggerEl = null, event = null, durationMs = null, amplitude = 0.036, ramp = 0.16 }) {
+  function stopWrinkleLoop(disp) {
+    if (activeRaf) {
+      cancelAnimationFrame(activeRaf);
+      activeRaf = 0;
+    }
+    if (disp) disp.setAttribute("scale", "0");
+  }
+
+  function toggleThemeWithWave({ applyTheme, triggerEl = null, event = null, durationMs = null, amplitude = 0.036, ramp = 0.16, wrinkle = 30 }) {
     if (typeof applyTheme !== "function") {
       throw new TypeError("toggleThemeWithWave requires an applyTheme callback");
     }
@@ -108,6 +141,9 @@
       return;
     }
 
+    const { turb, disp } = ensureWrinkleNodes();
+    stopWrinkleLoop(disp);
+
     if (activeTransition && typeof activeTransition.skipTransition === "function") {
       try {
         activeTransition.skipTransition();
@@ -117,6 +153,7 @@
 
     const { ox, oy, vw, vh } = resolveOrigin(triggerEl, event);
     const ms = typeof durationMs === "number" ? durationMs : vw < 720 ? 1240 : 1480;
+    const wrinklePx = typeof wrinkle === "number" ? Math.max(0, wrinkle) : 30;
 
     root.classList.add("is-theme-waving");
     let transition;
@@ -134,12 +171,49 @@
     transition.ready
       .then(() => {
         if (activeTransition !== transition) return;
+
+        // 1. Expanding new-theme liquid wave polygon
         root.animate(makeOrganicWaveKeyframes(ox, oy, vw, vh, { amplitude, ramp }), {
           duration: ms,
           easing: "linear",
           fill: "forwards",
           pseudoElement: "::view-transition-new(root)"
         });
+
+        // 2. Real-time liquid wrinkle distortion + subtle recoil + edge bleed on unflipped surface
+        if (wrinklePx > 0 && disp && turb) {
+          try {
+            root.animate(
+              [
+                { transform: "scale(1.045)" },
+                { transform: "scale(1.058)", offset: 0.45 },
+                { transform: "scale(1.045)" }
+              ],
+              { duration: ms, easing: "ease-out", fill: "forwards", pseudoElement: "::view-transition-old(root)" }
+            );
+          } catch (_) {}
+
+          const t0 = performance.now();
+          const tick = (now) => {
+            if (activeTransition !== transition) {
+              stopWrinkleLoop(disp);
+              return;
+            }
+            const u = Math.min(1, (now - t0) / ms);
+            const env = Math.sin(u * Math.PI);
+            const shimmer = 0.88 + 0.12 * Math.sin(u * 14);
+            disp.setAttribute("scale", (wrinklePx * env * shimmer).toFixed(2));
+            const fx = (0.0105 + 0.0035 * Math.sin(u * 7.5)).toFixed(4);
+            const fy = (0.0235 + 0.0055 * Math.cos(u * 6.0)).toFixed(4);
+            turb.setAttribute("baseFrequency", `${fx} ${fy}`);
+            if (u < 1) {
+              activeRaf = requestAnimationFrame(tick);
+            } else {
+              stopWrinkleLoop(disp);
+            }
+          };
+          activeRaf = requestAnimationFrame(tick);
+        }
       })
       .catch(() => {});
 
@@ -148,6 +222,7 @@
       .finally(() => {
         if (activeTransition === transition) {
           activeTransition = null;
+          stopWrinkleLoop(disp);
           root.classList.remove("is-theme-waving");
         }
       });

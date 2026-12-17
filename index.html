@@ -172,6 +172,7 @@
       <button type="button" class="cta" data-wave-trigger>Trigger Wave From Here</button>
       <label>Duration <input id="dur" type="range" min="600" max="2000" step="40" value="1400"> <span id="dur-val">1400ms</span></label>
       <label>Wave Amplitude <input id="amp" type="range" min="0" max="0.08" step="0.004" value="0.036"> <span id="amp-val">0.036</span></label>
+      <label>Surface Wrinkle <input id="wrinkle" type="range" min="0" max="60" step="2" value="32"> <span id="wrinkle-val">32px</span></label>
     </div>
 
     <div class="grid">
@@ -206,10 +207,13 @@
   <script>
     const durInput = document.getElementById("dur");
     const ampInput = document.getElementById("amp");
+    const wrinkleInput = document.getElementById("wrinkle");
     const durVal = document.getElementById("dur-val");
     const ampVal = document.getElementById("amp-val");
+    const wrinkleVal = document.getElementById("wrinkle-val");
     durInput.addEventListener("input", () => { durVal.textContent = durInput.value + "ms"; });
     ampInput.addEventListener("input", () => { ampVal.textContent = ampInput.value; });
+    wrinkleInput.addEventListener("input", () => { wrinkleVal.textContent = wrinkleInput.value + "px"; });
 
     function flipTheme() {
       const root = document.documentElement;
@@ -226,7 +230,8 @@
         triggerEl: trigger,
         event: ev,
         durationMs: Number(durInput.value),
-        amplitude: Number(ampInput.value)
+        amplitude: Number(ampInput.value),
+        wrinkle: Number(wrinkleInput.value)
       });
     });
   </script>

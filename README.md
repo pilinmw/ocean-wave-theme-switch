@@ -25,7 +25,8 @@ Instead of an abrupt flash, a staggered CSS color lag, or a rigid geometric circ
 1. **Atomic Snapshot Freeze (`html.is-theme-waving`)**: Suppresses per-element `transition` rules during the sweep so text, borders, shadows, and surfaces stay locked together in one GPU-composited `::view-transition-new(root)` snapshot.
 2. **C1 Constant-Cruise Curve (`cruiseWaveEase`)**: Smooth quadratic ramp-in (`w = 0.16`), steady `1.19x` mid-viewport cruise, and smooth quadratic settle — eliminating the jarring "whip" at the end of standard `ease-in-out` radial wipes.
 3. **3-Harmonic Liquid Wave Edge**: Modulates the expanding radius with `sin(5a + 4.4p) + cos(8a - 3.1p) + sin(13a + 5.8p)` damped cleanly near `r = 0` and at full expansion.
-4. **Interruption & Accessibility Ready**: Rapid clicks cleanly skip/restart via `skipTransition()`, and `prefers-reduced-motion: reduce` falls back to instant switching.
+4. **Live Unflipped Surface Wrinkle (`feTurbulence` + `feDisplacementMap`)**: Gently ripples and buckles the not-yet-flipped `::view-transition-old(root)` surface like disturbed water ahead of the advancing color front, while keeping the newly revealed theme razor sharp.
+5. **Interruption & Accessibility Ready**: Rapid clicks cleanly skip/restart via `skipTransition()`, and `prefers-reduced-motion: reduce` falls back to instant switching.
 
 ## Quick Usage
 
