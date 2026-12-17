@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Ocean Wave Theme Switch — Liquid View Transition Demo</title>
+  <link rel="stylesheet" href="./src/ocean-wave-theme.css">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f4f2ec;
+      --surface: #e8e6dd;
+      --card: #fcfbf7;
+      --ink: #171a16;
+      --muted: #4b5246;
+      --accent: #3d5230;
+      --accent-ink: #ffffff;
+      --rule: rgba(23, 26, 22, 0.12);
+    }
+    [data-theme="dark"] {
+      --bg: #151714;
+      --surface: #1d201b;
+      --card: #232721;
+      --ink: #f2efe7;
+      --muted: #aeb5a7;
+      --accent: #d8c88f;
+      --accent-ink: #151714;
+      --rule: rgba(242, 239, 231, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { margin: 0; min-height: 100vh; }
+    .header {
+      position: sticky;
+      top: 16px;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+    }
+    .capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 10px 8px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .brand { font-weight: 700; font-size: 14px; letter-spacing: -0.02em; }
+    .toggle-btn {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle-btn:active { transform: scale(0.92); }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 64px 24px 96px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 14px 0 18px;
+    }
+    .lead { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      margin-bottom: 36px;
+    }
+    .controls label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    .cta {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-ink);
+      cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta:active { transform: scale(0.96); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card:active { transform: scale(0.98); }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="capsule">
+      <span class="brand">ocean-wave-theme-switch</span>
+      <button type="button" class="toggle-btn" data-wave-trigger aria-label="Toggle color theme">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">Zero-Dependency · View Transitions API</span>
+    <h1>Liquid Ocean-Wave<br>Theme Switching.</h1>
+    <p class="lead">
+      Instead of an abrupt flash or a rigid geometric circle, this transition sweeps an organic 3-harmonic wave across the viewport on a C1 constant-cruise velocity curve — straight from wherever you clicked.
+    </p>
+
+    <div class="controls">
+      <button type="button" class="cta" data-wave-trigger>Trigger Wave From Here</button>
+      <label>Duration <input id="dur" type="range" min="600" max="2000" step="40" value="1400"> <span id="dur-val">1400ms</span></label>
+      <label>Wave Amplitude <input id="amp" type="range" min="0" max="0.08" step="0.004" value="0.036"> <span id="amp-val">0.036</span></label>
+    </div>
+
+    <div class="grid">
+      <button type="button" class="card" data-wave-trigger>
+        <h3>01 · Atomic Snapshot Freeze</h3>
+        <p>Temporarily suppresses scattered element CSS transitions during the sweep so text, borders, and backgrounds flip cleanly in a single GPU layer.</p>
+      </button>
+      <button type="button" class="card" data-wave-trigger>
+        <h3>02 · C1 Constant-Cruise Curve</h3>
+        <p>Ramps smoothly in the first 16%, sweeps across mid-screen at steady 1.19x speed, and settles softly into the far corners without snapping.</p>
+      </button>
+      <button type="button" class="card" data-wave-trigger>
+        <h3>03 · 3-Harmonic Liquid Front</h3>
+        <p>Click any of these cards to watch the 56-point organic wave front bloom directly out of your cursor coordinates.</p>
+      </button>
+    </div>
+  </main>
+
+  <script src="./src/ocean-wave-theme.js"></script>
+  <script>
+    const durInput = document.getElementById("dur");
+    const ampInput = document.getElementById("amp");
+    const durVal = document.getElementById("dur-val");
+    const ampVal = document.getElementById("amp-val");
+    durInput.addEventListener("input", () => { durVal.textContent = durInput.value + "ms"; });
+    ampInput.addEventListener("input", () => { ampVal.textContent = ampInput.value; });
+
+    function flipTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      root.style.colorScheme = next;
+    }
+
+    document.addEventListener("click", (ev) => {
+      const trigger = ev.target.closest("[data-wave-trigger]");
+      if (!trigger) return;
+      window.OceanWaveTheme.toggleThemeWithWave({
+        applyTheme: flipTheme,
+        triggerEl: trigger,
+        event: ev,
+        durationMs: Number(durInput.value),
+        amplitude: Number(ampInput.value)
+      });
+    });
+  </script>
+</body>
+</html>

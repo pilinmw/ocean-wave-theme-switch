@@ -1,0 +1,25 @@
+/* Required rules for atomic View Transition liquid wave theme switching */
+html.is-theme-waving {
+  view-transition-name: root;
+}
+
+html.is-theme-waving *,
+html.is-theme-waving *::before,
+html.is-theme-waving *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+  will-change: clip-path;
+}
