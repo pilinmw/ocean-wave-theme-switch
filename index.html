@@ -135,6 +135,19 @@
     .card:active { transform: scale(0.98); }
     .card h3 { margin: 0 0 8px; font-size: 17px; }
     .card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .credit {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -175,6 +188,18 @@
         <p>Click any of these cards to watch the 56-point organic wave front bloom directly out of your cursor coordinates.</p>
       </button>
     </div>
+
+    <footer class="credit">
+      <span>
+        Design inspiration &amp; shoutout:
+        <a href="https://github.com/faais-k" target="_blank" rel="noopener noreferrer">Faais K (@faais-k)</a> ·
+        <a href="https://portfolio.faais-k.workers.dev/" target="_blank" rel="noopener noreferrer">Original Portfolio</a>
+      </span>
+      <span>
+        Clean-room snippet by
+        <a href="https://github.com/pilinmw/ocean-wave-theme-switch" target="_blank" rel="noopener noreferrer">@pilinmw</a>
+      </span>
+    </footer>
   </main>
 
   <script src="./src/ocean-wave-theme.js"></script>

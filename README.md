@@ -2,7 +2,23 @@
 
 Zero-dependency **organic ocean-wave light/dark theme transition** powered by the browser **View Transitions API** (`document.startViewTransition`).
 
-Instead of an abrupt flash, a staggered CSS color lag, or a rigid geometric circle, it sweeps a **56-vertex, 3-harmonic liquid wave front** from the exact `(x, y)` center of your click across the entire viewport on a **C1 constant-cruise velocity curve**.
+**[Try the Live Interactive Demo →](https://pilinmw.github.io/ocean-wave-theme-switch/)**
+
+<p align="center">
+  <a href="https://pilinmw.github.io/ocean-wave-theme-switch/">
+    <img src="./assets/demo.gif" alt="Ocean-wave theme transition demo: smooth organic wave sweeping between light and dark themes from cursor click coordinates" width="780" />
+  </a>
+</p>
+
+## Inspiration & Credits
+
+Big thanks and full creative credit to **Faais K** ([@faais-k](https://github.com/faais-k)) — I first came across this liquid theme toggle on his portfolio ([portfolio.faais-k.workers.dev](https://portfolio.faais-k.workers.dev/)) and thought the motion felt way more natural than ordinary circle wipes.
+
+Because great micro-interactions deserve to be studied and shared, I analyzed the motion physics and wrote this **clean-room, zero-dependency MIT implementation** so anyone can see how it works under the hood and try it directly in their browser. If you like this effect, please check out [@faais-k](https://github.com/faais-k)'s original portfolio and GitHub projects!
+
+---
+
+Instead of an abrupt flash, a staggered CSS color lag, or a rigid geometric circle, this snippet sweeps a **56-vertex, 3-harmonic liquid wave front** from the exact `(x, y)` center of your click across the entire viewport on a **C1 constant-cruise velocity curve**.
 
 ## Why it feels silky smooth
 

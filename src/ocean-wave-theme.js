@@ -1,6 +1,7 @@
 /**
  * Ocean Wave Theme Switch
- * Smooth GPU-composited organic multi-harmonic wave transition using the View Transitions API.
+ * Inspired by Faais K (@faais-k) — https://portfolio.faais-k.workers.dev/
+ * Clean-room, zero-dependency View Transitions implementation by Sean Yang (@pilinmw).
  * Physics: C1 constant-cruise velocity profile (w = 0.16, 1.19x mid-screen sweep) + 3-harmonic wave front.
  */
 (function (global) {
