@@ -22,7 +22,7 @@
       svg.innerHTML =
         '<defs>' +
         '<filter id="ocean-wave-wrinkle" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">' +
-        '<feTurbulence id="ocean-wave-turb" type="fractalNoise" baseFrequency="0.011 0.024" numOctaves="2" seed="7" result="noise"/>' +
+        '<feTurbulence id="ocean-wave-turb" type="fractalNoise" baseFrequency="0.011 0.022" numOctaves="1" seed="7" result="noise"/>' +
         '<feDisplacementMap id="ocean-wave-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>' +
         '</filter>' +
         '</defs>';
@@ -85,7 +85,7 @@
       ) * 1.08;
 
     const frames = [];
-    const steps = 28;
+    const steps = 48;
     for (let i = 0; i <= steps; i++) {
       const p = cruiseWaveEase(i / steps, ramp);
       const pts = computeWaveEdgePoints(ox, oy, vw, vh, p * maxR, p, amplitudeScale);
@@ -194,6 +194,7 @@
           } catch (_) {}
 
           const t0 = performance.now();
+          let lastScale = "";
           const tick = (now) => {
             if (activeTransition !== transition) {
               stopWrinkleLoop(disp);
@@ -201,11 +202,12 @@
             }
             const u = Math.min(1, (now - t0) / ms);
             const env = Math.sin(u * Math.PI);
-            const shimmer = 0.88 + 0.12 * Math.sin(u * 14);
-            disp.setAttribute("scale", (wrinklePx * env * shimmer).toFixed(2));
-            const fx = (0.0105 + 0.0035 * Math.sin(u * 7.5)).toFixed(4);
-            const fy = (0.0235 + 0.0055 * Math.cos(u * 6.0)).toFixed(4);
-            turb.setAttribute("baseFrequency", `${fx} ${fy}`);
+            // Only update scalar displacement scale (keeps feTurbulence cached once in GPU!)
+            const nextScale = (wrinklePx * env).toFixed(1);
+            if (nextScale !== lastScale) {
+              disp.setAttribute("scale", nextScale);
+              lastScale = nextScale;
+            }
             if (u < 1) {
               activeRaf = requestAnimationFrame(tick);
             } else {
